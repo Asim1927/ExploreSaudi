@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore Saudi | Wireframes</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f2f2; color: #222; font: 1rem/1.4 system-ui, sans-serif; }
+    main { max-width: 72rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    h1, h2, h3, p { margin: 0; }
+    .sheet { margin-block: 1.5rem; }
+    .sheet > h2 { margin-bottom: .5rem; }
+    .flow { margin-top: .5rem; }
+    .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1rem; }
+    figure { display: grid; align-content: start; gap: .65rem; margin: 0; padding: .9rem; border: 1px solid #606060; border-radius: .4rem; background: white; }
+    figcaption { font-weight: 750; }
+    .bar, .actions, .row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
+    .bar, .row { justify-content: space-between; padding-block: .3rem; border-bottom: 1px solid #aaa; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .45rem; }
+    .panel, .field, .image, .control { padding: .35rem .55rem; border: 1px solid #777; border-radius: .2rem; }
+    .panel { display: grid; gap: .35rem; }
+    .image { display: grid; place-items: center; min-height: 3rem; background: #eee; text-align: center; }
+    .hero { min-height: 6rem; }
+    .control { display: inline-block; font-size: .87rem; }
+    .primary { background: #292929; color: white; }
+    .field { display: block; color: #515151; }
+    .mobile { width: min(100%, 15rem); }
+    @media print {
+        @page { size: A4; margin: 12mm; }
+        body { background: white; font-size: 10pt; print-color-adjust: exact; }
+        main { padding: 0; }
+        .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .sheet { break-inside: avoid; }
+        .sheet + .sheet { break-before: page; }
+        figure { break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+<main>
+    <h1>Explore Saudi Wireframes</h1>
+    <p>SENG 362 &middot; Local Tour Listing and Booking</p>
+
+    <section class="sheet">
+        <h2>Discover and book</h2>
+        <div class="screens">
+            <figure>
+                <figcaption>Home</figcaption>
+                <div class="bar"><strong>Explore Saudi</strong><span>Home &middot; Explore Tours &middot; Login &middot; Register</span></div>
+                <div class="image hero">
+                    <h3>Discover Saudi Arabia</h3>
+                    <span class="control primary">Explore Tours</span>
+                </div>
+                <h3>Popular Destinations</h3>
+                <div class="tiles"><div class="panel">AlUla</div><div class="panel">Riyadh</div><div class="panel">Jeddah</div></div>
+            </figure>
+            <figure>
+                <figcaption>Tour listing</figcaption>
+                <div class="bar"><strong>Explore Saudi</strong><span>My Bookings &middot; Sign Out</span></div>
+                <h3>Explore Tours</h3>
+                <div class="tiles">
+                    <div class="panel"><div class="image">Tour image</div><strong>AlUla Heritage Tour</strong><span>AlUla &middot; SAR 180</span><span class="control">View Details</span></div>
+                    <div class="panel"><div class="image">Tour image</div><strong>Historic Jeddah Walk</strong><span>Jeddah &middot; SAR 120</span><span class="control">View Details</span></div>
+                </div>
+            </figure>
+            <figure>
+                <figcaption>Tour details and booking</figcaption>
+                <div class="bar"><span>Explore Tours</span><span>My Bookings</span></div>
+                <div class="image">Tour image</div>
+                <h3>AlUla Heritage Tour</h3>
+                <p>AlUla &middot; 3 hours &middot; SAR 180 per guest</p>
+                <p>Explore the heritage sites of AlUla with a local guide.</p>
+                <div class="panel">
+                    <span class="field">Available tour date</span>
+                    <span class="field">Number of guests</span>
+                    <div class="actions"><span class="control primary">Confirm Booking</span></div>
+                </div>
+            </figure>
+            <figure>
+                <figcaption>My bookings</figcaption>
+                <div class="bar"><strong>Explore Saudi</strong><span>Explore Tours &middot; Sign Out</span></div>
+                <p class="panel">Booking confirmed</p>
+                <div class="panel">
+                    <strong>AlUla Heritage Tour</strong>
+                    <span>Tour date &middot; 2 guests &middot; Confirmed</span>
+                    <div class="actions"><span class="control">Cancel Booking</span></div>
+                </div>
+                <p>Cancellation asks for confirmation and updates the booking status.</p>
+            </figure>
+        </div>
+        <p class="flow">Guests can browse freely. Booking prompts sign-in when needed, then returns the customer to the selected tour.</p>
+    </section>
+
+    <section class="sheet">
+        <h2>Account and tour administration</h2>
+        <div class="screens">
+            <figure>
+                <figcaption>Sign in</figcaption>
+                <div class="bar"><strong>Explore Saudi</strong><span>Explore Tours</span></div>
+                <div class="panel">
+                    <span class="field">Email address</span>
+                    <span class="field">Password</span>
+                    <div class="actions"><span class="control primary">Sign In</span><span>Create an Account</span></div>
+                </div>
+            </figure>
+            <figure>
+                <figcaption>Register</figcaption>
+                <div class="bar"><strong>Explore Saudi</strong><span>Explore Tours</span></div>
+                <div class="panel">
+                    <span class="field">Full name</span>
+                    <span class="field">Email address</span>
+                    <span class="field">Password</span>
+                    <span class="field">Confirm password</span>
+                    <div class="actions"><span class="control primary">Create Account</span><span>Sign In</span></div>
+                </div>
+            </figure>
+            <figure>
+                <figcaption>Admin tour list</figcaption>
+                <div class="bar"><strong>Manage Tours</strong><span>Sign Out</span></div>
+                <div class="actions"><span class="control primary">Add Tour</span></div>
+                <div class="row"><strong>AlUla Heritage Tour</strong><span>View &middot; Edit &middot; Delete</span></div>
+                <div class="row"><strong>Historic Jeddah Walk</strong><span>View &middot; Edit &middot; Delete</span></div>
+                <p>Deleting a tour requires confirmation.</p>
+            </figure>
+            <figure>
+                <figcaption>Admin add or edit tour</figcaption>
+                <div class="bar"><strong>Tour Details</strong><span>Back to Manage Tours</span></div>
+                <div class="panel">
+                    <span class="field">Tour title and destination</span>
+                    <span class="field">Description and duration</span>
+                    <span class="field">Date, capacity, and price (SAR)</span>
+                    <div class="actions"><span class="control primary">Save Tour</span><span class="control">Cancel</span></div>
+                </div>
+            </figure>
+        </div>
+        <p class="flow">Account and tour forms show validation feedback near the relevant fields. The server checks the administrator role before serving admin pages.</p>
+    </section>
+
+    <section class="sheet">
+        <h2>Mobile layouts</h2>
+        <div class="screens">
+            <figure class="mobile">
+                <figcaption>Home on mobile</figcaption>
+                <div class="bar"><strong>Explore Saudi</strong><span>Home &middot; Tours &middot; Login &middot; Register</span></div>
+                <div class="image hero"><h3>Discover Saudi Arabia</h3><span class="control primary">Explore Tours</span></div>
+                <h3>Popular Destinations</h3>
+                <div class="panel">AlUla</div>
+                <div class="panel">Riyadh</div>
+                <div class="panel">Jeddah</div>
+            </figure>
+            <figure class="mobile">
+                <figcaption>Booking on mobile</figcaption>
+                <div class="bar"><span>Explore Tours</span><span>My Bookings</span></div>
+                <div class="image">Tour image</div>
+                <h3>AlUla Heritage Tour</h3>
+                <p>SAR 180 per guest</p>
+                <span class="field">Available tour date</span>
+                <span class="field">Number of guests</span>
+                <span class="control primary">Confirm Booking</span>
+            </figure>
+        </div>
+    </section>
+</main>
+</body>
+</html>

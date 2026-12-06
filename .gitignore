@@ -1,0 +1,9 @@
+# Local credentials and machine-specific configuration
+/.env
+/.env.local
+/config/local.php
+
+# Local logs and editor files
+*.log
+/.vscode/
+Thumbs.db
