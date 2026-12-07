@@ -3,6 +3,7 @@ if (!isset($pageTitle)) {
     http_response_code(404);
     exit;
 }
+require_once __DIR__ . '/assets.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -10,7 +11,7 @@ if (!isset($pageTitle)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= authEscape($pageTitle) ?> | Explore Saudi</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="<?= versionedAsset('style.css') ?>">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

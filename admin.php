@@ -196,6 +196,6 @@ require __DIR__ . '/includes/tour-header.php';
         </div>
     </section>
 </main>
-<script src="admin.js" defer></script>
+<script src="<?= versionedAsset('admin.js') ?>" defer></script>
 </body>
 </html>
