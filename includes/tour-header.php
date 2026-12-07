@@ -22,6 +22,9 @@ if (!isset($pageTitle)) {
             <a href="tours.php"<?= $pageTitle === 'Explore Tours' ? ' aria-current="page"' : '' ?>>Explore Tours</a>
             <?php if (isset($_SESSION['user_id'])): ?>
                 <a href="bookings.php"<?= $pageTitle === 'My Bookings' ? ' aria-current="page"' : '' ?>>My Bookings</a>
+                <?php if (($_SESSION['user_role'] ?? '') === 'admin'): ?>
+                    <a href="admin.php"<?= $pageTitle === 'Tour Administration' ? ' aria-current="page"' : '' ?>>Admin</a>
+                <?php endif; ?>
                 <form action="logout.php" method="post">
                     <input type="hidden" name="csrf_token" value="<?= authEscape(authToken()) ?>">
                     <button class="nav-register" type="submit">Log Out</button>

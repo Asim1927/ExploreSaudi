@@ -23,6 +23,9 @@ startAuthSession();
             <a href="tours.php">Explore Tours</a>
             <?php if (isset($_SESSION['user_id'])): ?>
                 <a href="bookings.php">My Bookings</a>
+                <?php if (($_SESSION['user_role'] ?? '') === 'admin'): ?>
+                    <a href="admin.php">Admin</a>
+                <?php endif; ?>
                 <span class="nav-account">Hi, <?= authEscape($_SESSION['user_name']) ?></span>
                 <form action="logout.php" method="post">
                     <input type="hidden" name="csrf_token" value="<?= authEscape(authToken()) ?>">
