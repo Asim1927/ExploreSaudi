@@ -367,6 +367,23 @@ a:focus-visible {
     outline-color: var(--pine-dark);
 }
 
+.auth-form textarea {
+    width: 100%;
+    padding: .65rem .75rem;
+    border: 1px solid #6e8277;
+    border-radius: .35rem;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    resize: vertical;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
 .booking-notice {
     padding: .75rem 1rem;
     border: 1px solid var(--pine);

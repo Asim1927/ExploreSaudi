@@ -51,7 +51,7 @@ function createCustomer(string $name, string $email, string $password): void
 function authenticateCustomer(string $email, string $password): bool
 {
     $statement = connectDatabase()->prepare(
-        'SELECT id, full_name, password_hash FROM users WHERE email = ?'
+        'SELECT id, full_name, password_hash, role FROM users WHERE email = ?'
     );
     $statement->execute([$email]);
     $user = $statement->fetch();
@@ -64,6 +64,7 @@ function authenticateCustomer(string $email, string $password): bool
     $_SESSION = [
         'user_id' => (int) $user['id'],
         'user_name' => $user['full_name'],
+        'user_role' => $user['role'],
     ];
     return true;
 }
