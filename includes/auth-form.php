@@ -4,6 +4,7 @@ if (!isset($isRegister)) {
     exit;
 }
 $title = $isRegister ? 'Create an Account' : 'Log In';
+require_once __DIR__ . '/assets.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -11,7 +12,7 @@ $title = $isRegister ? 'Create an Account' : 'Log In';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $title ?> | Explore Saudi</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="<?= versionedAsset('style.css') ?>">
 </head>
 <body>
 <header class="site-header">

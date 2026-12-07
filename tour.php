@@ -108,6 +108,6 @@ require __DIR__ . '/includes/tour-header.php';
         </section>
     <?php endif; ?>
 </main>
-<script src="booking.js" defer></script>
+<script src="<?= versionedAsset('booking.js') ?>" defer></script>
 </body>
 </html>
