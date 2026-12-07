@@ -1,3 +1,7 @@
+<?php
+require __DIR__ . '/includes/auth.php';
+startAuthSession();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,9 +20,16 @@
         <nav class="site-nav" aria-label="Main navigation">
             <a href="index.php" aria-current="page">Home</a>
             <a href="#destinations">Destinations</a>
-            <a href="tours.php">Explore Tours</a>
-            <a href="login.php">Log In</a>
-            <a href="register.php" class="nav-register">Register</a>
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <span class="nav-account">Hi, <?= authEscape($_SESSION['user_name']) ?></span>
+                <form action="logout.php" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= authEscape(authToken()) ?>">
+                    <button class="nav-register" type="submit">Log Out</button>
+                </form>
+            <?php else: ?>
+                <a href="login.php">Log In</a>
+                <a href="register.php" class="nav-register">Register</a>
+            <?php endif; ?>
         </nav>
     </div>
 </header>
