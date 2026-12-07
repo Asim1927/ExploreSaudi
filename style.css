@@ -253,3 +253,75 @@ a:focus-visible {
         object-position: 67% center;
     }
 }
+
+.site-nav button {
+    min-height: 2.75rem;
+    padding: .4rem .65rem;
+    border-radius: .4rem;
+    background: transparent;
+    color: inherit;
+    font: 650 .9rem/1.6 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.site-nav button:hover {
+    background: #21483c;
+    color: var(--gold);
+}
+
+.nav-account {
+    align-self: center;
+    min-width: 0;
+    padding-inline: .35rem;
+    overflow-wrap: anywhere;
+}
+
+.auth-page {
+    padding-block: clamp(2rem, 8vw, 5rem);
+}
+
+.auth-card {
+    width: min(100%, 30rem);
+    margin-inline: auto;
+    padding: clamp(1.2rem, 5vw, 2.25rem);
+}
+
+.auth-card h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.85rem, 5vw, 2.6rem);
+}
+
+.auth-form {
+    display: grid;
+    gap: .5rem;
+    margin-block: 1rem;
+}
+
+.auth-form label {
+    font-weight: 650;
+}
+
+.auth-form input:not([type="hidden"]) {
+    width: 100%;
+    padding: .65rem .75rem;
+    border: 1px solid #6e8277;
+    border-radius: .35rem;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.auth-form .btn {
+    margin-top: .65rem;
+    border: 1px solid transparent;
+    font: 650 1rem/1.6 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.auth-form .btn:focus-visible {
+    outline-color: var(--pine-dark);
+}
+
+.auth-card .auth-error {
+    color: #a6261c;
+}
