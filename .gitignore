@@ -1,9 +1,28 @@
-# Local credentials and machine-specific configuration
-/.env
-/.env.local
+# Local environment and credentials
+.env
+.env.*
+!.env.example
 /config/local.php
+/credentials/
+/secrets/
+*.key
+*.pem
+*.p12
+*.pfx
 
-# Local logs and editor files
+# Database exports and backups
+*.sql
+*.sql.gz
+!/database/schema.sql
+*.dump
+*.bak
+/backups/
+/dumps/
+
+# Logs and machine-specific files
 *.log
 /.vscode/
+*.code-workspace
+/# Codebase Index Diagnostics.md
 Thumbs.db
+.DS_Store
