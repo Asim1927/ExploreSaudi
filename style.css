@@ -325,3 +325,58 @@ a:focus-visible {
 .auth-card .auth-error {
     color: #a6261c;
 }
+
+.tour-page {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(2rem, 7vw, 5rem);
+}
+
+.tour-page h1 {
+    font-size: clamp(2rem, 5vw, 3.65rem);
+}
+
+.tour-panel {
+    display: grid;
+    align-content: start;
+    gap: .65rem;
+    overflow-wrap: anywhere;
+}
+
+.tour-panel h2 a,
+.tour-page > p a {
+    color: var(--pine);
+}
+
+.tour-form {
+    width: min(100%, 20rem);
+}
+
+.tour-button {
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.tour-page .tour-error {
+    color: #a6261c;
+}
+
+.tour-page .btn:focus-visible {
+    outline-color: var(--pine-dark);
+}
+
+.booking-notice {
+    padding: .75rem 1rem;
+    border: 1px solid var(--pine);
+    border-radius: .4rem;
+    background: #eaf2e9;
+    color: var(--pine-dark);
+    font-weight: 650;
+}
+
+.tour-form button:disabled {
+    opacity: .7;
+    cursor: wait;
+}

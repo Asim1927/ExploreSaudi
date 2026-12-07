@@ -5,8 +5,14 @@ declare(strict_types=1);
 require __DIR__ . '/includes/auth.php';
 startAuthSession();
 
+$requestedTour = filter_input(INPUT_GET, 'tour', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$returnTour = $requestedTour ?: ($_SESSION['login_tour'] ?? null);
+
 if (isset($_SESSION['user_id'])) {
-    authRedirect('index.php');
+    authRedirect($returnTour ? 'tour.php?id=' . $returnTour : 'index.php');
+}
+if ($requestedTour) {
+    $_SESSION['login_tour'] = $requestedTour;
 }
 
 $isRegister = false;
@@ -27,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             if (authenticateCustomer($email, $password)) {
-                authRedirect('index.php');
+                authRedirect($returnTour ? 'tour.php?id=' . $returnTour : 'index.php');
             }
             $error = 'Incorrect email or password.';
         } catch (PDOException $exception) {
